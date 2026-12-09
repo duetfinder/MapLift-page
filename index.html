@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapLift · Satellite maps in 3D</title>
+<meta name="description" content="Browse Sat3D maps and geometric annotations, then explore MapLift's 3D predictions for the same urban locations.">
+<link rel="stylesheet" href="style.css?v=18"><script defer src="scenes.js?v=9"></script><script defer src="app.js?v=14"></script>
+</head>
+<body>
+<header class="mast wrap">
+  <h1>MapLift</h1><p class="subtitle">Multi-View Pointmap Prediction from Orthorectified Satellite Imagery</p>
+  <p class="authors">Jingfeng Wang · Ganchao Liu · Yichen Yang · Cheng Bi · Yang Zhao</p>
+  <p class="affiliation">School of Artificial Intelligence, OPtics and ElectroNics (iOPEN)<br>Northwestern Polytechnical University</p>
+  <nav class="resources" aria-label="Project resources">
+    <a href="#abstract" id="arxiv" title="Paper abstract · arXiv link pending"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
+    <a href="./" id="project"><img src="assets/badges/project.svg" alt="Project Page"></a>
+    <a href="https://github.com/duetfinder/MapLift" id="code"><img src="assets/badges/code.svg" alt="GitHub Code"></a>
+    <a href="https://huggingface.co/spaces/EthanVVS/MapLift-Demo" id="demo" title="Run MapLift on Hugging Face"><img src="assets/badges/demo.svg" alt="Hugging Face Demo"></a>
+  </nav>
+</header>
+<main>
+<section id="release" class="release-note wrap" aria-label="Release status">Inference code, pretrained weights, and Sat3D data are coming soon. Follow the <a href="https://github.com/duetfinder/MapLift#todo">release checklist</a>.</section>
+<section id="task" class="story wrap" aria-labelledby="task-heading">
+  <div class="story-intro"><h2 class="section-title" id="task-heading">From satellite maps to a 3D city</h2>
+  <p>Historical satellite map archives let us revisit the same city block across dates. MapLift takes these orthorectified RGB tiles and their ground sampling distance (GSD) directly, recovering 3D buildings without raw satellite imagery or sensor camera models. In London, the same workflow turns 468 map observations into a tiled city reconstruction.</p></div>
+  <figure class="film">
+    <video id="london-film" width="2560" height="1440" controls muted playsinline preload="metadata" poster="assets/task/poster.webp?v=11" aria-label="Multi-date London maps to a tiled 3D reconstruction" aria-describedby="london-caption">
+      <source src="assets/task/london.mp4?v=12" type="video/mp4"><source src="assets/task/london.webm?v=12" type="video/webm">
+      <a href="assets/task/london.mp4?v=12">Watch the London reconstruction</a>
+    </video>
+    <div class="chapters" aria-label="London walkthrough chapters">
+      <button type="button" data-start="0" aria-pressed="true" aria-label="Maps across dates"><span class="chapter-full">Maps across dates</span><span class="chapter-short">Maps</span></button>
+      <button type="button" data-start="8" aria-pressed="false" aria-label="How MapLift works"><span class="chapter-full">How MapLift works</span><span class="chapter-short">Method</span></button>
+      <button type="button" data-start="14" aria-pressed="false" aria-label="Predict in 3D"><span class="chapter-full">Predict in 3D</span><span class="chapter-short">3D tile</span></button>
+      <button type="button" data-start="20" aria-pressed="false" aria-label="Assemble the tiles"><span class="chapter-full">Assemble the tiles</span><span class="chapter-short">Assembly</span></button>
+      <button type="button" data-start="26" aria-pressed="false" aria-label="Local reconstructions"><span class="chapter-full">Local reconstructions</span><span class="chapter-short">Close-ups</span></button>
+    </div>
+    <figcaption id="london-caption">London · 81 tiles cover 4.43 km². Total forward time in the paper benchmark was 9.14 s on one RTX PRO 6000 Blackwell. <a href="london/">Explore London in 3D</a></figcaption>
+  </figure>
+</section>
+<section id="abstract" class="abstract wrap" aria-labelledby="abstract-heading">
+  <h2 class="section-title" id="abstract-heading">Abstract</h2>
+  <p>Overlapping satellite maps capture buildings from different viewing directions, offering a source of observations for urban 3D reconstruction. Their geometry, however, differs from that of raw satellite images: terrain orthorectification aligns the ground while leaving elevated structures displaced in each view. We present MapLift, which reconstructs dense building surfaces from overlapping map images. The key is to model the residual displacement through building height and an image-wide projection vector. MapLift jointly estimates these quantities and relative registration translations across views, combining them with the map grid and a shared scale to produce metric pointmaps in a common coordinate frame. </p>
+  <p>We construct Sat3D, a dataset of real and simulated maps with dense geometric labels, and train MapLift with this dataset and terrain-orthorectified US3D observations. On held-out Seattle and US3D test locations, MapLift outperforms seven publicly released reconstruction models transferred to this task. Increasing the input from one to four observations reduces building point error by 28.8% and 33.4%, respectively. Controlled comparisons show that distinct source images improve reconstruction and that joint prediction produces more accurate pointmaps and higher fused-surface F1 than independent prediction with the same model. We further demonstrate reconstruction over a 4.43 km² area of London.</p>
+</section>
+<section class="method wrap" id="method" aria-labelledby="method-heading">
+  <h2 class="section-title" id="method-heading">Method</h2>
+  <p>MapLift combines features across views to estimate building height at each pixel, projection direction and registration shift for each image, and one metric scale for the group. Height and viewing direction determine how far each surface point moves from its map pixel. Applying these offsets to the map grid places all views in a shared 3D frame.</p>
+  <a href="assets/task/method.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution MapLift method figure"><img src="assets/task/method.svg" loading="lazy" alt="Multi-view features feed the depth and geometry heads. The predicted height, projection, translation and scale convert GSD-derived map grids into metric pointmaps."></a>
+</section>
+<section class="wrap" id="atlas" aria-labelledby="atlas-heading"><h2 class="section-title" id="atlas-heading">Explore the scenes</h2>
+  <p><a href="sat3d/">Sat3D dataset access</a></p>
+  <div class="mode-nav" aria-label="Visualizations"><button id="dataset-tab" data-mode="dataset" aria-pressed="true">Dataset maps</button><button id="model-tab" data-mode="model" aria-pressed="false">MapLift reconstructions</button></div>
+  <div class="atlas-grid">
+    <aside aria-label="Scene collection">
+      <nav id="locations" aria-label="Choose a location"></nav>
+    </aside>
+    <section class="workspace" aria-label="Selected scene">
+      <div id="inspect">
+        <div class="source-row"><div class="seg" aria-label="Observation source"><button data-source="real" aria-pressed="true">Real maps</button><button data-source="simulated" aria-pressed="false">Simulated maps</button></div>
+          <label id="confidence-control" hidden>Retain by confidence <input id="confidence" type="range" min="1" max="100" value="90"><output id="confidence-value" for="confidence">90%</output></label></div>
+        <div id="views" role="group" aria-label="Choose an observation"></div>
+        <div class="inspection-grid">
+          <section class="inspect-card"><div class="card-head"><h3>Map comparison</h3><select id="layer" aria-label="Raster layer"><option value="height">Height</option><option value="offset">Dense XY offset</option><option value="valid">Validity mask</option></select></div>
+          <div id="wipe" style="--wipe:50%"><img id="rgb" width="1024" height="1024" src="assets/explorer/newyork-94/real/v1-rgb.png" alt="Selected satellite map"><canvas id="overlay" aria-label="Geometric layer"></canvas><div class="divider" aria-hidden="true"><span>↔</span></div><input id="wipe-control" type="range" min="0" max="100" value="50" aria-label="Compare RGB on the left with the geometry overlay on the right"></div>
+          <div class="card-caption"><span id="raster-caption"></span><span><button id="expand-map" type="button">Expand</button> <a id="open-map" target="_blank" rel="noopener">Original map ↗</a></span></div>
+          <p id="raster-legend"></p></section>
+          <section class="inspect-card"><div class="card-head"><h3 id="cloud-title">Label point cloud</h3><select id="cloud-scope" aria-label="Point cloud views"><option value="all">All views</option><option value="single">Selected view</option></select></div>
+          <div id="cloud-home"><div class="surface"><div class="viewport"><img id="poster" alt="Oblique reconstruction"><canvas id="cloud" hidden tabindex="0" aria-label="Drag or use arrow keys to rotate; shift-drag to pan."></canvas></div>
+          <div class="cloud-settings">
+            <label id="density-control">Point density <select id="density"><option value="standard">Preview · 256²/view</option><option value="dense" selected>Dense · 512²/view</option></select></label>
+            <label>Point size <input id="point-size" type="range" min="1" max="5" step="1" value="1"><output id="size-readout" for="point-size">1 px</output></label>
+          </div><div class="toolbar"><span id="hint" role="status">Loading reconstruction…</span><button data-action="color" aria-pressed="false">Color by height</button><button data-action="orbit" aria-pressed="false">Orbit</button><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><button data-action="expand">Expand</button></div>
+</div></div>
+          <p class="point-readout" id="points-info"></p></section>
+        </div>
+        <p class="geometry-note" id="geometry-note"></p>
+      </div>
+      <p id="atlas-status" role="status"></p>
+    </section>
+  </div>
+  <noscript><p>Open the <a href="assets/explorer/gallery.html">static scene gallery</a> to browse the maps, labels and reconstructions.</p></noscript>
+</section>
+<section id="results" class="wrap results" aria-labelledby="results-heading">
+  <h2 class="section-title" id="results-heading">Results</h2>
+  <p class="rank-key">In the two method comparisons, <strong>bold</strong> marks the best value and <ins>underlining</ins> the second distinct value in each column. Ties share a rank.</p>
+  <h3>Four-view building reconstruction</h3>
+  <p>How accurately do four overlapping maps recover building geometry? Training on Sat3D alone gives MapLift a 3D error of 3.714 m in Seattle and 2.643 m on US3D, below all seven public checkpoints. Adding US3D training lowers the US3D error to 1.856 m.</p>
+  <div class="table-scroll" role="region" aria-label="Four-view building reconstruction" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Seattle 3D ↓</th><th scope="col">Seattle Z ↓</th><th scope="col">Seattle XY ↓</th><th scope="col">US3D 3D ↓</th><th scope="col">US3D Z ↓</th><th scope="col">US3D XY ↓</th></tr></thead><tbody>
+    <tr><th scope="row">VGGT</th><td>39.537</td><td>9.710</td><td>35.726</td><td>20.398</td><td>7.277</td><td>16.889</td></tr>
+    <tr><th scope="row">VGGT-Ω</th><td>19.825</td><td>10.246</td><td>14.008</td><td>22.519</td><td>17.743</td><td>10.734</td></tr>
+    <tr><th scope="row">π³</th><td>47.000</td><td>10.512</td><td>43.384</td><td>18.080</td><td>5.389</td><td>15.738</td></tr>
+    <tr><th scope="row">DA3 (GIANT-1.1)</th><td>16.816</td><td>8.867</td><td>12.080</td><td>20.089</td><td>14.583</td><td>11.715</td></tr>
+    <tr><th scope="row">MapAnything</th><td>22.020</td><td>9.806</td><td>16.923</td><td>12.387</td><td>4.948</td><td>10.066</td></tr>
+    <tr><th scope="row">DUSt3R (AerialMegaDepth)</th><td>10.125</td><td>8.298</td><td>4.454</td><td>11.538</td><td>8.003</td><td>7.105</td></tr>
+    <tr><th scope="row">MASt3R (AerialMegaDepth)</th><td>9.353</td><td>7.696</td><td>4.056</td><td>8.632</td><td>6.502</td><td>4.622</td></tr>
+    <tr><th scope="row">MapLift (XYZ)</th><td>4.916</td><td>3.989</td><td>2.221</td><td>2.966</td><td>2.184</td><td>1.666</td></tr>
+    <tr><th scope="row">MapLift (Sat3D only)</th><td><strong>3.714</strong></td><td><strong>3.184</strong></td><td><strong>1.423</strong></td><td><ins>2.643</ins></td><td><ins>2.160</ins></td><td><ins>1.219</ins></td></tr>
+    <tr><th scope="row">MapLift (Sat3D + US3D)</th><td><ins>3.768</ins></td><td><ins>3.234</ins></td><td><ins>1.444</ins></td><td><strong>1.856</strong></td><td><strong>1.557</strong></td><td><strong>0.835</strong></td></tr>
+  </tbody></table></div>
+  <p class="table-note">Table 2 reports reference-building 3D, vertical (Z) and horizontal (XY) errors in metres after a shared Sim(3) alignment. Cities are weighted equally. The seven public checkpoints use RGB. MapLift also uses GSD.</p>
+  <h3>Effect of additional views</h3>
+  <figure class="view-curve"><img src="assets/view-count.png" width="1480" height="570" loading="lazy" alt="Building point error for 1, 2 and 4 maps: Seattle 5.288, 4.080 and 3.764 m; US3D 2.796, 2.119 and 1.862 m."><figcaption>With locations and reference maps fixed, increasing the input from one map to four reduces building error by 28.8% in Seattle (90 sites) and 33.4% on US3D (262 sites).</figcaption></figure>
+  <h3>Joint prediction and surface fusion</h3>
+  <p>The same four inputs, weights and fusion procedure are used for both routes (Table 3). All-view and reference-fit errors are building point distances after their respective SE(3) fits. F1 scores fused surfaces at 1 m.</p>
+  <div class="table-scroll" role="region" aria-label="Joint prediction and surface fusion" tabindex="0"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Prediction</th><th scope="col">All views (m) ↓</th><th scope="col">Reference fit (m) ↓</th><th scope="col">F1 at 1 m ↑</th></tr></thead><tbody>
+    <tr><th scope="row">Seattle</th><td>Independent</td><td>5.698</td><td>5.286</td><td>0.457</td></tr>
+    <tr><th scope="row">Seattle</th><td>Joint</td><td>3.798</td><td>3.654</td><td>0.519</td></tr>
+    <tr><th scope="row">US3D</th><td>Independent</td><td>3.379</td><td>3.251</td><td>0.530</td></tr>
+    <tr><th scope="row">US3D</th><td>Joint</td><td>2.130</td><td>2.087</td><td>0.575</td></tr>
+  </tbody></table></div>
+  <h3>Three-view satellite stereo</h3>
+  <p>How do map-based predictions compare with satellite stereo on the same three acquisitions? S2P has the lowest error on shared building pixels (1.195 m) and covers 56.01% of the target. MapLift (Sat3D + US3D) reaches 1.226 m with 100% coverage using orthorectified RGB maps and GSD, without RPCs.</p>
+  <div class="table-scroll" role="region" aria-label="Three-view satellite stereo" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col">Common-point error (m) ↓</th><th scope="col">Building coverage ↑</th></tr></thead><tbody>
+    <tr><th scope="row">S2P</th><td>Sensor RGB + RPC</td><td><strong>1.195</strong></td><td><ins>56.01%</ins></td></tr>
+    <tr><th scope="row">SatMVS</th><td>Sensor RGB + RPC</td><td>14.886</td><td><strong>100%</strong></td></tr>
+    <tr><th scope="row">GeoRay</th><td>Sensor RGB + RPC</td><td>2.969</td><td><strong>100%</strong></td></tr>
+    <tr><th scope="row">MapLift (Sat3D only)</th><td>Map RGB + GSD</td><td>1.669</td><td><strong>100%</strong></td></tr>
+    <tr><th scope="row">MapLift (Sat3D + US3D)</th><td>Map RGB + GSD</td><td><ins>1.226</ins></td><td><strong>100%</strong></td></tr>
+  </tbody></table></div>
+  <p class="table-note">Table S13 covers 90 sites in Jacksonville and Omaha. SE(3) error uses building pixels recovered by all five methods at the 89 sites with common support. Coverage uses all target building pixels at all 90 sites. GeoRay was trained on US3D (test-tile overlap unknown). SatMVS uses WHU-TLC weights.</p>
+</section>
+<section class="wrap citation" id="citation" aria-labelledby="citation-heading">
+  <div class="citation-head"><h2 class="section-title" id="citation-heading">Citation</h2><button type="button" id="copy-bib" aria-live="polite">Copy BibTeX</button></div>
+  <pre><code id="bibtex">@misc{wang2026maplift,
+  title  = {{MapLift}: Multi-View Pointmap Prediction from Orthorectified Satellite Imagery},
+  author = {Wang, Jingfeng and Liu, Ganchao and Yang, Yichen and Bi, Cheng and Zhao, Yang},
+  year   = {2026},
+  note   = {arXiv preprint}
+}</code></pre>
+</section>
+</main>
+<dialog id="map-dialog" aria-label="Expanded map comparison"><button id="close-map" type="button">Close</button></dialog>
+<dialog id="expanded" aria-label="Expanded reconstruction"><button id="close-expanded">Close</button></dialog>
+</body></html>

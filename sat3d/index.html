@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sat3D dataset access · MapLift</title>
+  <link rel="stylesheet" href="../style.css?v=9">
+  <style>
+    .access { max-width: 38rem; margin: 6vh auto; padding: 1.25rem }
+    .access h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 1.5rem 0 1rem }
+    .access p { margin-bottom: 1.2rem }
+  </style>
+</head>
+<body>
+<main class="access">
+  <a href="../">← MapLift</a>
+  <h1>Sat3D dataset access</h1>
+  <p>We are preparing the full Sat3D dataset for release. The registration form will collect your name, affiliation, and email address so we can send access instructions when the dataset is ready.</p>
+  <p id="registration">The registration link will appear here when the form opens.</p>
+</main>
+<script>
+  async function loadRegistration() {
+    const response = await fetch('../resources.json', {cache: 'no-cache'});
+    if (!response.ok) return;
+    const {sat3dForm} = await response.json();
+    if (!sat3dForm) return;
+    const url = new URL(sat3dForm);
+    if (url.protocol !== 'https:') return;
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.textContent = 'Register for Sat3D access';
+    document.getElementById('registration').replaceChildren(link);
+  }
+  loadRegistration().catch(() => {});
+</script>
+</body>
+</html>
