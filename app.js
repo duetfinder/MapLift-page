@@ -10,7 +10,8 @@
   const rows = await fetch(root+'index.json').then(r => { if (!r.ok) throw Error('Missing index'); return r.json(); });
   const byId = new Map(rows.map(r=>[r.id,r]));
   const viewer = window.mapliftViewer();
-  const state = {site:rows[0].id,mode:'dataset',source:'real',view:0,layer:'height',scope:'all',keep:90};
+  const defaultKeep = Number($('confidence').defaultValue);
+  const state = {site:rows[0].id,mode:'dataset',source:'real',view:0,layer:'height',scope:'all',keep:defaultKeep};
   let density='dense';
   function normalize() {
     const groups=byId.get(state.site).groups;
@@ -43,7 +44,7 @@
     state.view=(parseInt(q.get('view'),10)||1)-1;normalize();
     state.layer=['height','offset',...(model()?[]:['valid'])].includes(q.get('layer'))?q.get('layer'):'height';
     state.scope=q.get('scope')==='single'?'single':'all';
-    state.keep=Math.min(100,Math.max(1,parseInt(q.get('keep'),10)||90));
+    state.keep=Math.min(100,Math.max(1,parseInt(q.get('keep'),10)||defaultKeep));
     render();
   }
   const thumbs=new Map();

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MapLift · Satellite maps in 3D</title>
 <meta name="description" content="Browse Sat3D maps and geometric annotations, then explore MapLift's 3D predictions for the same urban locations.">
-<link rel="stylesheet" href="style.css?v=18"><script defer src="scenes.js?v=9"></script><script defer src="app.js?v=14"></script>
+<link rel="stylesheet" href="style.css?v=18"><script defer src="scenes.js?v=9"></script><script defer src="app.js?v=15"></script>
 </head>
 <body>
 <header class="mast wrap">
@@ -12,7 +12,7 @@
   <p class="authors">Jingfeng Wang · Ganchao Liu · Yichen Yang · Cheng Bi · Yang Zhao</p>
   <p class="affiliation">School of Artificial Intelligence, OPtics and ElectroNics (iOPEN)<br>Northwestern Polytechnical University</p>
   <nav class="resources" aria-label="Project resources">
-    <a href="#abstract" id="arxiv" title="Paper abstract · arXiv link pending"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
+    <a href="https://arxiv.org/abs/2612.14409" id="arxiv" title="arXiv:2612.14409"><img src="assets/badges/arxiv.svg" alt="arXiv"></a>
     <a href="./" id="project"><img src="assets/badges/project.svg" alt="Project Page"></a>
     <a href="https://github.com/duetfinder/MapLift" id="code"><img src="assets/badges/code.svg" alt="GitHub Code"></a>
     <a href="https://huggingface.co/spaces/EthanVVS/MapLift-Demo" id="demo" title="Run MapLift on Hugging Face"><img src="assets/badges/demo.svg" alt="Hugging Face Demo"></a>
@@ -58,7 +58,7 @@
     <section class="workspace" aria-label="Selected scene">
       <div id="inspect">
         <div class="source-row"><div class="seg" aria-label="Observation source"><button data-source="real" aria-pressed="true">Real maps</button><button data-source="simulated" aria-pressed="false">Simulated maps</button></div>
-          <label id="confidence-control" hidden>Retain by confidence <input id="confidence" type="range" min="1" max="100" value="90"><output id="confidence-value" for="confidence">90%</output></label></div>
+          <label id="confidence-control" hidden>Retain by confidence <input id="confidence" type="range" min="1" max="100" value="100"><output id="confidence-value" for="confidence">100%</output></label></div>
         <div id="views" role="group" aria-label="Choose an observation"></div>
         <div class="inspection-grid">
           <section class="inspect-card"><div class="card-head"><h3>Map comparison</h3><select id="layer" aria-label="Raster layer"><option value="height">Height</option><option value="offset">Dense XY offset</option><option value="valid">Validity mask</option></select></div>
@@ -126,7 +126,10 @@
   title  = {{MapLift}: Multi-View Pointmap Prediction from Orthorectified Satellite Imagery},
   author = {Wang, Jingfeng and Liu, Ganchao and Yang, Yichen and Bi, Cheng and Zhao, Yang},
   year   = {2026},
-  note   = {arXiv preprint}
+  eprint = {2612.14409},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.14409}
 }</code></pre>
 </section>
 </main>
